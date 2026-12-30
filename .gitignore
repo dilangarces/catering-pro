@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+*.zip
+*.log
+node_modules/

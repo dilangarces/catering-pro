@@ -1,0 +1,15 @@
+# Las fotos y fuentes se guardan en el navegador; las páginas siempre se consultan de nuevo.
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+<IfModule mod_headers.c>
+  <FilesMatch "\.(avif|webp|jpg|png|woff2|css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript
+</IfModule>
