@@ -6,3 +6,5 @@
 *.zip
 *.log
 node_modules/
+.wrangler/
+.dev.vars

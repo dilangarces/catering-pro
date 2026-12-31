@@ -34,7 +34,39 @@
   choose('.cp-cat', function (v) { all('[data-cat]').forEach(function (f) { f.hidden = v !== 'Todo' && f.dataset.cat !== v; }); });
   choose('.cp-tipo');
 
-  // Versión de revisión: el formulario no envía nada.
+  // Contacto: la solicitud se envía por correo o se abre en WhatsApp con los datos ya escritos.
   var form = document.querySelector('form');
-  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('aviso').hidden = false; });
+  if (!form) return;
+  var campo = function (n) { return form.elements[n].value.trim(); };
+  var tipo = function () { return form.querySelector('.cp-tipo[aria-pressed=true]'); };
+  var boton = form.querySelector('button[type=submit]');
+  var avisar = function (cual) { all('[data-aviso]').forEach(function (a) { a.hidden = a.dataset.aviso !== cual; }); };
+  var hoy = new Date();
+  form.elements.fecha.min = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (boton.disabled) return;
+    boton.disabled = true;
+    avisar('enviando');
+    var datos = { tipo: tipo().dataset.value, idioma: root.lang, acepta: form.elements.datos.checked };
+    ['fecha', 'invitados', 'ciudad', 'nombre', 'whatsapp', 'mensaje', 'empresa_web'].forEach(function (n) { datos[n] = campo(n); });
+    fetch('/api/solicitud', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); avisar('listo'); })
+      .catch(function () { avisar('error'); })
+      .then(function () { boton.disabled = false; });
+  });
+
+  document.getElementById('por-whatsapp').addEventListener('click', function () {
+    var en = root.lang === 'en';
+    var lineas = [en ? 'Hello, I would like a catering proposal.' : 'Hola, quiero pedir una propuesta de catering.', ''];
+    var sumar = function (es, ingles, v) { if (v) lineas.push((en ? ingles : es) + ': ' + v); };
+    sumar('Tipo de evento', 'Type of event', tipo().querySelector(en ? '.l-en' : '.l-es').textContent);
+    sumar('Fecha', 'Date', campo('fecha'));
+    sumar('Invitados', 'Guests', campo('invitados'));
+    sumar('Ciudad o municipio', 'City or town', campo('ciudad'));
+    sumar('Nombre', 'Name', campo('nombre'));
+    sumar('Mensaje', 'Message', campo('mensaje'));
+    this.href = 'https://wa.me/573006261090?text=' + encodeURIComponent(lineas.join('\n'));
+  });
 })();
