@@ -1,4 +1,6 @@
-// Recibe el formulario de Contacto y lo envía por correo.
+// Recibe el formulario de Contacto y lo envía por correo. Cada mes avisa qué solicitudes hay que borrar.
+import { avisoDeBorrado } from './borrado.js';
+
 const PARA = 'comercial@cateringparaeventos.com';
 const DE = { email: 'web@cateringpro.co', name: 'Web de Catering Pro' };
 const TIPOS = ['Boda', 'Empresa', 'Celebración', 'Lanzamiento', 'Soy aliado'];
@@ -73,5 +75,10 @@ export default {
       return responder(502, { ok: false });
     }
     return responder(200, { ok: true });
+  },
+  // Lo activa el horario de wrangler.jsonc. Si el envío falla, queda como error en Cloudflare.
+  async scheduled(evento, env) {
+    const aviso = avisoDeBorrado(evento.scheduledTime);
+    if (aviso) await env.EMAIL.send({ from: DE, to: PARA, replyTo: PARA, ...aviso });
   },
 };

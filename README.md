@@ -16,6 +16,7 @@ Lo que llega a `main` se publica en cateringpro.co. Cloudflare está conectado a
   - `img/` y `fonts/`: se guardan 30 días en el navegador. Si cambias una foto, cambia también el `?v=` que lleva en el HTML.
   - `_headers`, `robots.txt` y `sitemap.xml`
 - `worker/index.js`: recibe el formulario y lo envía a comercial@cateringparaeventos.com.
+- `worker/borrado.js`: aviso mensual de las solicitudes que hay que borrar.
 - `wrangler.jsonc`: configuración de Cloudflare.
 
 Cada texto está dos veces en el HTML, en español (`l-es`) y en inglés (`l-en`). Si cambias uno, cambia el otro.
@@ -28,10 +29,20 @@ npx wrangler dev
 
 El formulario funciona, pero en local el correo no se envía: aparece en la terminal.
 
+## Requisitos de datos personales
+
+Salen de `politica-de-datos.html`. Si cambia la política, cambia también esto.
+
+- Los datos se usan solo para preparar la propuesta, coordinar el evento y mejorar los procedimientos. Nada de publicidad.
+- Solo los ven quienes preparan propuestas y coordinan eventos. No se comparten con terceros.
+- El sitio no guarda las solicitudes: las envía por correo y quedan en el buzón de la empresa.
+- Las que no terminan en un evento se borran a más tardar 12 meses después del último contacto. El día 15 de cada mes llega un correo a comercial@cateringparaeventos.com con la fecha de corte y los pasos para borrarlas. El primero llega el 15 de diciembre de 2027. El borrado lo hace una persona y responde a ese correo como constancia.
+- Cada solicitud llega con la fecha en que la persona autorizó el uso de sus datos.
+
 ## Pendiente
 
 - Confirmar con la empresa los nombres de los platos, los lugares donde han servido y la dirección. Falta también el permiso de quienes salen en las demás fotos; las dos del equipo ya lo tienen.
 - Retrato de Humberto Moreno para la página Nosotros.
-- Completar los dos datos resaltados en `politica-de-datos.html` antes de publicar: razón social con NIT, y fecha de publicación.
+- Comprobar el NIT con el RUT: el dígito de verificación no coincide con el número.
 - Direcciones propias para la versión en inglés, para que Google también la muestre.
 - Redirigir cateringparaeventos.com cuando la empresa dé la última confirmación, sin tocar sus registros de correo: ahí llegan las solicitudes.
