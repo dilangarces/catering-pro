@@ -1,5 +1,5 @@
 // Recibe el formulario de Contacto y lo envía por correo.
-const PARA = 'propuestas@cateringpro.co';
+const PARA = 'comercial@cateringparaeventos.com';
 const DE = { email: 'web@cateringpro.co', name: 'Web de Catering Pro' };
 const TIPOS = ['Boda', 'Empresa', 'Celebración', 'Lanzamiento', 'Soy aliado'];
 
@@ -62,6 +62,9 @@ export default {
           '',
           'Mensaje:',
           s.mensaje || '(sin mensaje)',
+          '',
+          // Prueba de la autorización que pide la ley colombiana de datos personales.
+          `Autorizó el uso de sus datos el ${new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota', dateStyle: 'long', timeStyle: 'short' })}, según ${url.origin}/politica-de-datos`,
         ].join('\n'),
       });
     } catch (e) {

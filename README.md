@@ -11,11 +11,11 @@ Lo que llega a `main` se publica en cateringpro.co. Cloudflare está conectado a
 ## Archivos
 
 - `sitio/`: todo lo que se publica.
-  - `index.html`, `nosotros.html`, `gastronomia.html`, `galeria.html`, `contacto.html` y `404.html`
+  - `index.html`, `nosotros.html`, `gastronomia.html`, `galeria.html`, `contacto.html`, `politica-de-datos.html` y `404.html`
   - `estilos.css` y `sitio.js`
   - `img/` y `fonts/`: se guardan 30 días en el navegador. Si cambias una foto, cambia también el `?v=` que lleva en el HTML.
   - `_headers`, `robots.txt` y `sitemap.xml`
-- `worker/index.js`: recibe el formulario y lo envía a propuestas@cateringpro.co.
+- `worker/index.js`: recibe el formulario y lo envía a comercial@cateringparaeventos.com.
 - `wrangler.jsonc`: configuración de Cloudflare.
 
 Cada texto está dos veces en el HTML, en español (`l-es`) y en inglés (`l-en`). Si cambias uno, cambia el otro.
@@ -30,8 +30,8 @@ El formulario funciona, pero en local el correo no se envía: aparece en la term
 
 ## Pendiente
 
-- Confirmar con la empresa los nombres de los platos, los lugares donde han servido, la dirección y el permiso de las personas que salen en las fotos.
+- Confirmar con la empresa los nombres de los platos, los lugares donde han servido y la dirección. Falta también el permiso de quienes salen en las demás fotos; las dos del equipo ya lo tienen.
 - Retrato de Humberto Moreno para la página Nosotros.
-- Política de tratamiento de datos, y su enlace en el formulario.
+- Completar los dos datos resaltados en `politica-de-datos.html` antes de publicar: razón social con NIT, y fecha de publicación.
 - Direcciones propias para la versión en inglés, para que Google también la muestre.
-- Redirigir cateringparaeventos.com cuando la empresa dé la última confirmación.
+- Redirigir cateringparaeventos.com cuando la empresa dé la última confirmación, sin tocar sus registros de correo: ahí llegan las solicitudes.
