@@ -86,3 +86,6 @@ footer a:hover{color:#fff;text-decoration:underline !important}
 .cp-tipo[aria-pressed=true]{background:#243c33;color:#fff}
 :focus-visible{outline:2px solid #78613f;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.cp-zoom img{transition:none}a:hover .cp-zoom img{transform:none}}
+.cp-credito{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px clamp(20px,5vw,72px);background:#1a2c25;color:#fff;font-size:14px;text-align:center;text-decoration:none}
+.cp-credito:hover{color:#fff;text-decoration:underline}
+.cp-credito:focus-visible{outline-color:#fff;outline-offset:-6px}

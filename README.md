@@ -35,6 +35,7 @@ Salen de `politica-de-datos.html`. Si cambia la política, cambia también esto.
 
 - Los datos se usan solo para preparar la propuesta, coordinar el evento y mejorar los procedimientos. Nada de publicidad.
 - Solo los ven quienes preparan propuestas y coordinan eventos. No se comparten con terceros.
+- Las visitas se miden con Cloudflare Web Analytics, sin cookies. Se activa en Cloudflare, no en el código. Si se cambia de herramienta, hay que cambiar la política.
 - El sitio no guarda las solicitudes: las envía por correo y quedan en el buzón de la empresa.
 - Las que no terminan en un evento se borran a más tardar 12 meses después del último contacto. El día 15 de cada mes llega un correo a comercial@cateringparaeventos.com con la fecha de corte y los pasos para borrarlas. El primero llega el 15 de diciembre de 2027. El borrado lo hace una persona y responde a ese correo como constancia.
 - Cada solicitud llega con la fecha en que la persona autorizó el uso de sus datos.
