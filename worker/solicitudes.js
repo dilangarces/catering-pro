@@ -1,5 +1,5 @@
 // Guarda las solicitudes en la base D1 y borra las viejas.
-const CAMPOS = ['recibida', 'canal', 'tipo', 'fecha', 'invitados', 'ciudad', 'nombre', 'correo', 'whatsapp', 'mensaje', 'idioma'];
+const CAMPOS = ['recibida', 'canal', 'tipo', 'fecha', 'invitados', 'ciudad', 'nombre', 'correo', 'numero', 'mensaje', 'idioma'];
 
 // Colombia no cambia de hora: siempre UTC-5. Así la fecha se lee directo en el panel de Cloudflare.
 export const horaBogota = (ms) => new Date(ms - 5 * 3600e3).toISOString().slice(0, 19).replace('T', ' ');

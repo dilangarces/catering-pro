@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS solicitudes (
   ciudad TEXT NOT NULL,
   nombre TEXT NOT NULL,
   correo TEXT NOT NULL,
-  whatsapp TEXT NOT NULL,
+  numero TEXT NOT NULL,
   mensaje TEXT NOT NULL DEFAULT '',
   idioma TEXT NOT NULL,
   avisada INTEGER NOT NULL DEFAULT 0         -- 1 cuando ya salió el correo a propuestas@cateringpro.co

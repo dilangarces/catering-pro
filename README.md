@@ -44,7 +44,7 @@ Salen de `politica-de-datos.html`. Si cambia la política, cambia también esto.
 - Los datos se usan solo para preparar la propuesta, coordinar el evento y mejorar los procedimientos. Nada de publicidad.
 - Solo los ven quienes preparan propuestas, coordinan eventos o administran el sitio. No se comparten con terceros.
 - Las visitas se miden con Cloudflare Web Analytics, sin cookies. Se activa en Cloudflare, no en el código. Si se cambia de herramienta, hay que cambiar la política.
-- El correo y el número de WhatsApp son obligatorios. Quien pide la propuesta elige por cuál quiere la respuesta. En los dos casos la solicitud completa llega por correo a la empresa; con WhatsApp, además se abre el chat.
+- El correo y el número de contacto son obligatorios. Quien pide la propuesta elige por cuál quiere la respuesta. En los dos casos la solicitud completa llega por correo a la empresa; con WhatsApp, además se abre el chat.
 - Cada solicitud queda en tres lugares: la base del sitio, el buzón de la empresa y, si eligió WhatsApp, el chat. Si alguien pide corregir o borrar sus datos, hay que hacerlo en los tres.
 - La base borra sola cada solicitud antes de cumplir 12 meses, también las de quienes contrataron. Lo que la empresa deba conservar de ellos queda en su correo y en sus documentos.
 - En el correo y en WhatsApp, las que no terminan en un evento se borran a más tardar 12 meses después del último contacto. El día 15 de cada mes llega un correo a propuestas@cateringpro.co con la fecha de corte y los pasos para borrarlas. El primero llega el 15 de diciembre de 2027. El borrado lo hace una persona y responde a ese correo como constancia.

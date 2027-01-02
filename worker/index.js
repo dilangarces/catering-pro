@@ -21,11 +21,11 @@ export function leerSolicitud(d) {
     nombre: linea(d.nombre, 120),
     canal: Object.hasOwn(CANALES, d.canal) ? d.canal : '',
     correo: /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(linea(d.correo, 254)) ? linea(d.correo, 254) : '',
-    whatsapp: linea(d.whatsapp, 40),
+    numero: linea(d.numero, 40),
     mensaje: String(d.mensaje ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 3000),
     idioma: d.idioma === 'en' ? 'inglés' : 'español',
   };
-  const digitos = s.whatsapp.replace(/\D/g, '');
+  const digitos = s.numero.replace(/\D/g, '');
   const completa = s.tipo && s.fecha && s.invitados && s.ciudad && s.nombre && d.acepta === true
     && s.canal && s.correo && digitos.length >= 7;
   return completa ? s : null;
@@ -63,8 +63,8 @@ function enviar(env, s) {
       `Ciudad o municipio: ${s.ciudad}`,
       `Nombre: ${s.nombre}`,
       `Correo: ${s.correo}`,
-      `WhatsApp: ${s.whatsapp}`,
-      `Escribirle por WhatsApp: ${enlaceWhatsApp(s.whatsapp)}`,
+      `Número de contacto: ${s.numero}`,
+      `Escribirle por WhatsApp${s.canal === 'whatsapp' ? '' : ' (si ese número lo tiene)'}: ${enlaceWhatsApp(s.numero)}`,
       `Idioma de la página: ${s.idioma}`,
       '',
       'Mensaje:',

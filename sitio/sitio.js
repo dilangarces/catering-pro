@@ -64,7 +64,7 @@
     boton.disabled = true;
     var porWhatsapp = form.elements.canal.value === 'whatsapp';
     var datos = { tipo: tipo().dataset.value, canal: form.elements.canal.value, idioma: root.lang, acepta: form.elements.datos.checked };
-    ['fecha', 'invitados', 'ciudad', 'nombre', 'correo', 'whatsapp', 'mensaje', 'empresa_web'].forEach(function (n) { datos[n] = campo(n); });
+    ['fecha', 'invitados', 'ciudad', 'nombre', 'correo', 'numero', 'mensaje', 'empresa_web'].forEach(function (n) { datos[n] = campo(n); });
     // keepalive: el envío termina aunque el celular pase a la aplicación de WhatsApp.
     var envio = fetch('/api/solicitud', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); });
