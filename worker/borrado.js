@@ -14,6 +14,8 @@ export function avisoDeBorrado(cuando) {
     text: [
       `Antes del ${dia(limite)} hay que borrar los datos de quienes pidieron una propuesta, no hicieron el evento y tuvieron su último contacto el ${dia(hasta)} o antes.`,
       '',
+      'La base del sitio se borra sola. Las copias del correo y de WhatsApp hay que borrarlas a mano:',
+      '',
       '1. En este correo, busquen los mensajes con asunto «Solicitud:» recibidos hasta esa fecha.',
       '2. Dejen los de clientes que contrataron y los de quienes escribieron después.',
       '3. Borren los demás, también sus propuestas y respuestas, y vacíen la papelera.',

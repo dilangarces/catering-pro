@@ -44,18 +44,6 @@
   var hoy = new Date();
   form.elements.fecha.min = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-  // Solo es obligatorio el dato del medio elegido; el otro queda opcional.
-  function ajustar() {
-    var canal = form.elements.canal.value;
-    ['correo', 'whatsapp'].forEach(function (n) {
-      var opcional = Boolean(canal) && canal !== n;
-      form.elements[n].required = !opcional;
-      form.querySelector('label[for=' + n + '] .cp-opcional').hidden = !opcional;
-    });
-  }
-  all('[name=canal]').forEach(function (r) { r.addEventListener('change', ajustar); });
-  ajustar();
-
   function enlaceWhatsapp() {
     var en = root.lang === 'en';
     var lineas = [en ? 'Hello, I would like a catering proposal.' : 'Hola, quiero pedir una propuesta de catering.', ''];
@@ -80,7 +68,7 @@
     // keepalive: el envío termina aunque el celular pase a la aplicación de WhatsApp.
     var envio = fetch('/api/solicitud', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); });
-    var limpiar = function () { form.reset(); ajustar(); };
+    var limpiar = function () { form.reset(); };
     if (porWhatsapp) {
       // El chat se abre aunque falle el correo: la persona no pierde su solicitud.
       var enlace = enlaceWhatsapp();
