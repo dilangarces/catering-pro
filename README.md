@@ -44,6 +44,5 @@ Salen de `politica-de-datos.html`. Si cambia la política, cambia también esto.
 
 - Confirmar con la empresa los nombres de los platos, los lugares donde han servido y la dirección. Falta también el permiso de quienes salen en las demás fotos; las dos del equipo ya lo tienen.
 - Retrato de Humberto Moreno para la página Nosotros.
-- Comprobar el NIT con el RUT: el dígito de verificación no coincide con el número.
 - Direcciones propias para la versión en inglés, para que Google también la muestre.
 - Redirigir cateringparaeventos.com cuando la empresa dé la última confirmación, sin tocar sus registros de correo: ahí llegan las solicitudes.
