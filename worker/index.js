@@ -1,8 +1,9 @@
 // Recibe el formulario de Contacto y lo envía por correo. Cada mes avisa qué solicitudes hay que borrar.
 import { avisoDeBorrado } from './borrado.js';
 
-const PARA = 'comercial@cateringparaeventos.com';
+const PARA = 'propuestas@cateringpro.co';
 const DE = { email: 'web@cateringpro.co', name: 'Web de Catering Pro' };
+const CANALES = { correo: 'correo', whatsapp: 'WhatsApp' };
 const TIPOS = ['Boda', 'Empresa', 'Celebración', 'Lanzamiento', 'Soy aliado'];
 
 const responder = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -15,14 +16,17 @@ export function leerSolicitud(d) {
     invitados: /^\d{1,6}$/.test(String(d.invitados ?? '')) && Number(d.invitados) > 0 ? String(Number(d.invitados)) : '',
     ciudad: linea(d.ciudad, 120),
     nombre: linea(d.nombre, 120),
+    canal: Object.hasOwn(CANALES, d.canal) ? d.canal : '',
+    correo: /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(linea(d.correo, 254)) ? linea(d.correo, 254) : '',
     whatsapp: linea(d.whatsapp, 40),
     mensaje: String(d.mensaje ?? '').replace(/\r\n?/g, '\n').trim().slice(0, 3000),
     idioma: d.idioma === 'en' ? 'inglés' : 'español',
   };
   const digitos = s.whatsapp.replace(/\D/g, '');
-  const completa = s.tipo && s.fecha && s.invitados && s.ciudad && s.nombre && digitos.length >= 7 && d.acepta === true;
+  const completa = s.tipo && s.fecha && s.invitados && s.ciudad && s.nombre && d.acepta === true
+    && ((s.canal === 'correo' && s.correo) || (s.canal === 'whatsapp' && digitos.length >= 7));
   // Un celular colombiano sin indicativo recibe el 57 para que el enlace de WhatsApp funcione.
-  s.enlace = 'https://wa.me/' + (/^3\d{9}$/.test(digitos) ? '57' + digitos : digitos);
+  s.enlace = digitos.length >= 7 ? 'https://wa.me/' + (/^3\d{9}$/.test(digitos) ? '57' + digitos : digitos) : '';
   return completa ? s : null;
 }
 
@@ -51,15 +55,22 @@ export default {
       await env.EMAIL.send({
         from: DE,
         to: PARA,
-        subject: `Solicitud: ${s.tipo}, ${s.invitados} invitados, ${s.fecha}`,
+        // Responder a este correo le escribe a la persona.
+        ...(s.correo && { replyTo: s.correo }),
+        subject: `Solicitud: ${s.tipo}, ${s.invitados} invitados, ${s.fecha} (por ${CANALES[s.canal]})`,
         text: [
+          s.canal === 'whatsapp'
+            ? 'Eligió WhatsApp. Se le abrió el chat con estos datos, pero quizá no pulsó enviar. Si no llegó el mensaje, escríbanle ustedes.'
+            : 'Eligió correo. Respondan a este mensaje y le llega directamente.',
+          '',
           `Tipo de evento: ${s.tipo}`,
           `Fecha: ${s.fecha}`,
           `Invitados: ${s.invitados}`,
           `Ciudad o municipio: ${s.ciudad}`,
           `Nombre: ${s.nombre}`,
-          `WhatsApp: ${s.whatsapp}`,
-          `Responder: ${s.enlace}`,
+          `Correo: ${s.correo || '(no lo dejó)'}`,
+          `WhatsApp: ${s.whatsapp || '(no lo dejó)'}`,
+          ...(s.enlace ? [`Escribirle por WhatsApp: ${s.enlace}`] : []),
           `Idioma de la página: ${s.idioma}`,
           '',
           'Mensaje:',
